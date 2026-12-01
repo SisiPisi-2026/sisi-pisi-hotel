@@ -1512,12 +1512,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tag-dropdown::-webkit-scrollbar-thumb:hover { background: rgba(184, 151, 58, 0.6); }
 
 /* ===== Logo animat (brand motion) ===== */
-.brand-motion { background: #FCF9F3; padding: 72px 0; }
+.brand-motion { background: #FCF9F3; min-height: calc(100vh - 120px); min-height: calc(100svh - 120px); display: flex; align-items: center; padding: 32px 0; }
+.brand-motion .container { width: 100%; }
 .brand-motion-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.brand-motion-video { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; height: auto; display: block; background: #FCF9F3; }
-.brand-motion-tagline { margin-top: -36px; position: relative; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.brand-motion-video { width: 100%; max-width: 560px; aspect-ratio: 1 / 1; height: auto; display: block; background: #FCF9F3; }
+.brand-motion-tagline { margin-top: -48px; position: relative; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0; transition: opacity 1.2s ease; }
+.brand-motion-scroll { margin-top: 28px; width: 36px; height: 36px; color: var(--gold); opacity: 0; transition: opacity 1.2s ease 0.4s; }
+.brand-motion-scroll svg { width: 100%; height: 100%; animation: bm-bounce 2s ease-in-out infinite; }
+.brand-motion.is-done .brand-motion-tagline, .brand-motion.is-done .brand-motion-scroll { opacity: 1; }
+@keyframes bm-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (max-width: 640px) {
-  .brand-motion { padding: 48px 0; }
-  .brand-motion-video { max-width: 300px; }
-  .brand-motion-tagline { margin-top: -24px; }
+  .brand-motion-video { max-width: 340px; }
+  .brand-motion-tagline { margin-top: -28px; font-size: 11px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .brand-motion-tagline, .brand-motion-scroll { opacity: 1; transition: none; }
+  .brand-motion-scroll svg { animation: none; }
+}
+#descopera { scroll-margin-top: 84px; }

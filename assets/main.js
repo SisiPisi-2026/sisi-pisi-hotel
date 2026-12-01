@@ -702,25 +702,29 @@
 
 })();
 
-// Logo animat: ruleaza o singura data cand sectiunea intra in ecran
+// Logo animat: ruleaza o singura data, apoi apar sloganul si sageata
 (function() {
   var v = document.querySelector('.brand-motion-video');
   if (!v) return;
+  var sec = v.closest('.brand-motion');
+  function done() { if (sec) sec.classList.add('is-done'); }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { return; }
+  if (reduce || !('IntersectionObserver' in window)) { done(); return; }
   v.removeAttribute('poster');
   v.preload = 'auto';
   v.load();
+  v.addEventListener('ended', done);
+  v.addEventListener('error', done);
   var played = false;
   var io = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
       if (e.isIntersecting && !played) {
         played = true;
         var p = v.play();
-        if (p && p.catch) p.catch(function() {});
+        if (p && p.catch) p.catch(function() { done(); });
         io.disconnect();
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.3 });
   io.observe(v);
 })();
