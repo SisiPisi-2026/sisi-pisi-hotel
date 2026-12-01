@@ -730,11 +730,18 @@
     v.style.width = size + 'px';
     v.style.left = left + 'px';
     v.style.top = top + 'px';
-    // pozitia de start: centrat si mare
-    var big = Math.min(W * 0.8, H * 0.78, 620);
+    // pozitia de start: centrat si mare, in partea vizibila a ecranului
+    var r = hero.getBoundingClientRect();
+    var visTop = Math.max(0, -r.top), visBottom = Math.min(H, window.innerHeight - r.top);
+    var visH = Math.max(visBottom - visTop, 200);
+    var big = Math.min(W * 0.8, visH * 0.78, 620);
     var s = big / size;
-    var tx = (W - big) / 2 - left, ty = (H - big) / 2 - top;
+    var tx = (W - big) / 2 - left, ty = visTop + (visH - big) / 2 - top;
+    // fara tranzitie la pozitionare, ca logoul sa porneasca direct din centru
+    v.style.transition = 'none';
     v.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    void v.offsetWidth;
+    v.style.transition = '';
   }
 
   var landed = false;
@@ -746,6 +753,8 @@
 
   hero.classList.add('intro-on');
   layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (!landed) layout(); });
+  window.addEventListener('load', function() { if (!landed) layout(); });
   window.addEventListener('resize', function() { if (!landed) layout(); });
   v.addEventListener('ended', land);
   v.addEventListener('error', land, true);
