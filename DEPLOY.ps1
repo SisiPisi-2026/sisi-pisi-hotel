@@ -11,7 +11,8 @@ Write-Host ""
 
 # Verifica daca exista modificari
 $status = git status --porcelain
-if (-not $status) {
+$nepublicate = git log "@{u}..HEAD" --oneline 2>$null
+if (-not $status -and -not $nepublicate) {
     Write-Host "  Nicio modificare. Site-ul este deja la zi." -ForegroundColor Yellow
     Write-Host ""
     Start-Sleep -Seconds 2
@@ -23,7 +24,7 @@ $pyCmd = $null
 foreach ($cmd in @("py", "python", "python3")) {
     try {
         $ver = & $cmd --version 2>&1
-        if ($ver -match "Python") {
+        if ($ver -match "^Python \d") {
             $pyCmd = $cmd
             break
         }
@@ -55,8 +56,10 @@ Write-Host "  Uploading toate modificarile..." -ForegroundColor Yellow
 
 $mesaj = "Update $(Get-Date -Format 'dd.MM.yyyy HH:mm')"
 
-git add .
-git commit -m "$mesaj" | Out-Null
+if ($status) {
+    git add .
+    git commit -m "$mesaj" | Out-Null
+}
 $pushResult = git push 2>&1
 
 if ($LASTEXITCODE -eq 0) {
