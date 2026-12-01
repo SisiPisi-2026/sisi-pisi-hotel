@@ -768,8 +768,8 @@
       layout();
       if (calm) v.style.setProperty('transform', v.style.transform, 'important');
       void img.offsetWidth;
-      img.classList.add('is-shown');
-      setTimeout(land, calm ? 1500 : 2600);
+      img.classList.add(calm ? 'is-pulse' : 'is-shown');
+      setTimeout(land, calm ? 1100 : 2600);
     };
     img.onerror = land;
     img.src = 'assets/video/sisipisi-logo-final.jpg';
