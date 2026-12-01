@@ -751,14 +751,40 @@
     setTimeout(function() { hero.classList.remove('intro-on'); v.remove(); }, 2600);
   }
 
+  // Varianta de rezerva: daca telefonul blocheaza video (economisire baterie/date),
+  // logoul static apare cu fade in centru si apoi se aseaza pe perete la fel.
+  var fallbackDone = false;
+  function fallback() {
+    if (fallbackDone || landed) return; fallbackDone = true;
+    var img = new Image();
+    img.className = 'hero-intro-video hero-intro-static';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.onload = function() {
+      v.parentNode.replaceChild(img, v);
+      v = img;
+      layout();
+      setTimeout(land, 2600);
+    };
+    img.onerror = land;
+    img.src = 'assets/video/sisipisi-logo-final.jpg';
+  }
+
   hero.classList.add('intro-on');
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (!landed) layout(); });
   window.addEventListener('load', function() { if (!landed) layout(); });
   window.addEventListener('resize', function() { if (!landed) layout(); });
+
+  var started = false;
+  v.addEventListener('playing', function() {
+    started = true;
+    setTimeout(land, 9000); // siguranta daca video se blocheaza dupa pornire
+  });
   v.addEventListener('ended', land);
-  v.addEventListener('error', land, true);
-  setTimeout(land, 9000); // siguranta daca video nu porneste
+  v.addEventListener('error', fallback, true);
+  // daca video nu porneste in 2,5 s (retea lenta sau autoplay blocat), trecem pe varianta statica
+  setTimeout(function() { if (!started && !fallbackDone) { if (v.pause) v.pause(); fallback(); } }, 2500);
   var p = v.play();
-  if (p && p.catch) p.catch(land);
+  if (p && p.catch) p.catch(fallback);
 })();

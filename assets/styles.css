@@ -1530,4 +1530,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero .hero-content { transition: opacity 1s ease, transform 1s ease; }
 .hero.intro-land .hero-intro { background-color: rgba(245, 237, 214, 0); }
 .hero.intro-land .hero-intro-video { transform: none !important; opacity: 0; }
+.hero-intro-static { animation: hero-intro-in 1.2s ease both; }
+@keyframes hero-intro-in { from { opacity: 0; } to { opacity: 1; } }
+.hero.intro-land .hero-intro-static { animation: none; }
 .hero.intro-land .hero-content { opacity: 1; transform: none; transition-delay: 1.2s; }
