@@ -702,29 +702,54 @@
 
 })();
 
-// Logo animat: ruleaza o singura data, apoi apar sloganul si sageata
+// Logo animat: ruleaza in hero, apoi se aseaza pe peretele receptiei
 (function() {
-  var v = document.querySelector('.brand-motion-video');
+  var hero = document.querySelector('.hero');
+  var v = hero && hero.querySelector('.hero-intro-video');
   if (!v) return;
-  var sec = v.closest('.brand-motion');
-  function done() { if (sec) sec.classList.add('is-done'); }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { done(); return; }
-  v.removeAttribute('poster');
-  v.preload = 'auto';
-  v.load();
-  v.addEventListener('ended', done);
-  v.addEventListener('error', done);
-  var played = false;
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting && !played) {
-        played = true;
-        var p = v.play();
-        if (p && p.catch) p.catch(function() { done(); });
-        io.disconnect();
-      }
-    });
-  }, { threshold: 0.3 });
-  io.observe(v);
+  if (reduce || !v.canPlayType) { v.remove(); return; }
+
+  // Imaginea Receptie: 1714 x 1189; logoul de pe perete (fractii din imagine)
+  var IMG_W = 1714, IMG_H = 1189, WALL_CX = 0.5391, WALL_CY = 0.3246, WALL_W = 0.1820;
+  // Logoul in cadrul video (fractii din latura cadrului)
+  var VID_LOGO_W = 0.803, VID_LOGO_CY = 0.499;
+
+  function layout() {
+    var W = hero.clientWidth, H = hero.clientHeight;
+    var scale = Math.max(W / IMG_W, H / IMG_H);
+    var dW = IMG_W * scale, dH = IMG_H * scale;
+    var pos = getComputedStyle(hero).backgroundPosition.split(' ');
+    var px = parseFloat(pos[0]); if (isNaN(px)) px = 50;
+    var py = parseFloat(pos[1]); if (isNaN(py)) py = 50;
+    var offX = (W - dW) * px / 100, offY = (H - dH) * py / 100;
+    // pozitia finala: suprapus peste logoul de pe perete
+    var size = (WALL_W * dW) / VID_LOGO_W;
+    var left = offX + WALL_CX * dW - size / 2;
+    var top = offY + WALL_CY * dH - size * VID_LOGO_CY;
+    v.style.width = size + 'px';
+    v.style.left = left + 'px';
+    v.style.top = top + 'px';
+    // pozitia de start: centrat si mare
+    var big = Math.min(W * 0.8, H * 0.78, 620);
+    var s = big / size;
+    var tx = (W - big) / 2 - left, ty = (H - big) / 2 - top;
+    v.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+  }
+
+  var landed = false;
+  function land() {
+    if (landed) return; landed = true;
+    hero.classList.add('intro-land');
+    setTimeout(function() { hero.classList.remove('intro-on'); v.remove(); }, 2600);
+  }
+
+  hero.classList.add('intro-on');
+  layout();
+  window.addEventListener('resize', function() { if (!landed) layout(); });
+  v.addEventListener('ended', land);
+  v.addEventListener('error', land, true);
+  setTimeout(land, 9000); // siguranta daca video nu porneste
+  var p = v.play();
+  if (p && p.catch) p.catch(land);
 })();

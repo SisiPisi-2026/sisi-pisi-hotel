@@ -1511,22 +1511,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .ac-dropdown::-webkit-scrollbar-thumb:hover,
 .tag-dropdown::-webkit-scrollbar-thumb:hover { background: rgba(184, 151, 58, 0.6); }
 
-/* ===== Logo animat (brand motion) ===== */
-.brand-motion { background: #FCF9F3; min-height: calc(100vh - 120px); min-height: calc(100svh - 120px); display: flex; align-items: center; padding: 32px 0; }
-.brand-motion .container { width: 100%; }
-.brand-motion-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.brand-motion-video { width: 100%; max-width: 560px; aspect-ratio: 1 / 1; height: auto; display: block; background: #FCF9F3; }
-.brand-motion-tagline { margin-top: -48px; position: relative; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0; transition: opacity 1.2s ease; }
-.brand-motion-scroll { margin-top: 28px; width: 36px; height: 36px; color: var(--gold); opacity: 0; transition: opacity 1.2s ease 0.4s; }
-.brand-motion-scroll svg { width: 100%; height: 100%; animation: bm-bounce 2s ease-in-out infinite; }
-.brand-motion.is-done .brand-motion-tagline, .brand-motion.is-done .brand-motion-scroll { opacity: 1; }
-@keyframes bm-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-@media (max-width: 640px) {
-  .brand-motion-video { max-width: 340px; }
-  .brand-motion-tagline { margin-top: -28px; font-size: 11px; }
+/* ===== Logo animat in hero (intro) ===== */
+.hero-intro { display: none; }
+.hero.intro-on .hero-intro {
+  display: block; position: absolute; inset: 0; z-index: 3;
+  background-color: rgba(252, 249, 243, 1);
+  transition: background-color 1.4s ease;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .brand-motion-tagline, .brand-motion-scroll { opacity: 1; transition: none; }
-  .brand-motion-scroll svg { animation: none; }
+.hero-intro-video { display: none; }
+.hero.intro-on .hero-intro-video {
+  display: block; z-index: 4; pointer-events: none;
+  position: absolute; left: 0; top: 0; width: 300px; height: auto; aspect-ratio: 1 / 1;
+  transform-origin: 0 0; mix-blend-mode: multiply;
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease 1.1s;
 }
-#descopera { scroll-margin-top: 84px; }
+.hero.intro-on .hero-content { opacity: 0; transform: translateY(14px); }
+.hero .hero-content { transition: opacity 1s ease, transform 1s ease; }
+.hero.intro-land .hero-intro { background-color: rgba(252, 249, 243, 0); }
+.hero.intro-land .hero-intro-video { transform: none !important; opacity: 0; }
+.hero.intro-land .hero-content { opacity: 1; transform: none; transition-delay: 1.2s; }
