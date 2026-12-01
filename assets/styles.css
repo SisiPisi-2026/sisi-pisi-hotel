@@ -1515,7 +1515,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-intro { display: none; }
 .hero.intro-on .hero-intro {
   display: block; position: absolute; inset: 0; z-index: 3;
-  background-color: rgba(252, 249, 243, 1);
+  background-color: rgba(245, 237, 214, 1);
   transition: background-color 1.4s ease;
   pointer-events: none;
 }
@@ -1528,6 +1528,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .hero.intro-on .hero-content { opacity: 0; transform: translateY(14px); }
 .hero .hero-content { transition: opacity 1s ease, transform 1s ease; }
-.hero.intro-land .hero-intro { background-color: rgba(252, 249, 243, 0); }
+.hero.intro-land .hero-intro { background-color: rgba(245, 237, 214, 0); }
 .hero.intro-land .hero-intro-video { transform: none !important; opacity: 0; }
 .hero.intro-land .hero-content { opacity: 1; transform: none; transition-delay: 1.2s; }
