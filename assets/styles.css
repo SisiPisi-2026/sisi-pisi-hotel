@@ -1510,3 +1510,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .ac-dropdown::-webkit-scrollbar-thumb:hover,
 .tag-dropdown::-webkit-scrollbar-thumb:hover { background: rgba(184, 151, 58, 0.6); }
+
+/* ===== Logo animat (brand motion) ===== */
+.brand-motion { background: #FCF9F3; padding: 72px 0; }
+.brand-motion-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.brand-motion-video { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; height: auto; display: block; background: #FCF9F3; }
+.brand-motion-tagline { margin-top: -36px; position: relative; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 640px) {
+  .brand-motion { padding: 48px 0; }
+  .brand-motion-video { max-width: 300px; }
+  .brand-motion-tagline { margin-top: -24px; }
+}

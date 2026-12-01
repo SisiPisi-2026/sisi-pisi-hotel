@@ -701,3 +701,26 @@
   });
 
 })();
+
+// Logo animat: ruleaza o singura data cand sectiunea intra in ecran
+(function() {
+  var v = document.querySelector('.brand-motion-video');
+  if (!v) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { return; }
+  v.removeAttribute('poster');
+  v.preload = 'auto';
+  v.load();
+  var played = false;
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting && !played) {
+        played = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function() {});
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  io.observe(v);
+})();
