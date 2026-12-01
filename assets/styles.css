@@ -1533,7 +1533,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero.intro-on .hero-intro-static { opacity: 0; }
 .hero.intro-on .hero-intro-static.is-shown { opacity: 1; transition: opacity 1.2s ease; }
 .hero.intro-on.intro-land .hero-intro-static.is-shown { opacity: 0; transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s cubic-bezier(0.4, 0, 0.6, 1) 0.4s; }
-.hero.intro-calm.intro-land .hero-intro-static.is-shown { transition: opacity 0.9s ease 0.2s; }
+.hero.intro-calm .hero-intro-static.is-shown { transition: opacity 0.7s ease; }
+.hero.intro-calm.intro-land .hero-intro-static.is-shown { transition: opacity 0.7s ease; }
+.hero.intro-calm.intro-on .hero-intro { transition: background-color 0.9s ease; }
+.hero.intro-calm.intro-land .hero-content { transition-delay: 0.2s; }
 .hero.intro-calm .hero-content, .hero.intro-calm.intro-land .hero-content { transform: none; }
 .hero.intro-calm .hero-intro-video { transition: opacity 0.9s ease 0.2s; }
 .hero.intro-land .hero-content { opacity: 1; transform: none; transition-delay: 1.2s; }
