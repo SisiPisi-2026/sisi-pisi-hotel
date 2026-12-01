@@ -708,7 +708,9 @@
   var v = hero && hero.querySelector('.hero-intro-video');
   if (!v) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !v.canPlayType) { v.remove(); return; }
+  if (!v.canPlayType) { v.remove(); return; }
+  // animatii reduse in sistem: varianta discreta, doar fade, fara miscare
+  var calm = !!reduce;
 
   // Imaginea Receptie: 1714 x 1189; logoul de pe perete (fractii din imagine)
   var IMG_W = 1714, IMG_H = 1189, WALL_CX = 0.5391, WALL_CY = 0.3246, WALL_W = 0.1820;
@@ -738,10 +740,10 @@
     var s = big / size;
     var tx = (W - big) / 2 - left, ty = visTop + (visH - big) / 2 - top;
     // fara tranzitie la pozitionare, ca logoul sa porneasca direct din centru
-    v.style.transition = 'none';
+    v.style.transitionProperty = 'opacity';
     v.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
     void v.offsetWidth;
-    v.style.transition = '';
+    v.style.transitionProperty = '';
   }
 
   var landed = false;
@@ -764,6 +766,9 @@
       v.parentNode.replaceChild(img, v);
       v = img;
       layout();
+      if (calm) v.style.setProperty('transform', v.style.transform, 'important');
+      void img.offsetWidth;
+      img.classList.add('is-shown');
       setTimeout(land, 2600);
     };
     img.onerror = land;
@@ -771,6 +776,14 @@
   }
 
   hero.classList.add('intro-on');
+  if (calm) {
+    hero.classList.add('intro-calm');
+    v.removeAttribute('autoplay');
+    v.preload = 'none';
+    layout();
+    fallback();
+    return;
+  }
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (!landed) layout(); });
   window.addEventListener('load', function() { if (!landed) layout(); });
