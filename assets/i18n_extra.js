@@ -2,7 +2,7 @@ window.translations = window.translations || {};
 window.translations["ro"] = Object.assign(window.translations["ro"] || {}, {
   "topbar.phone": "Contact: rezervari@sisipisi.ro",
   "footer.address": "Brașov, România. Locația exactă se comunică după confirmarea rezervării",
-  "footer.phone.pending": "Telefon disponibil după confirmarea rezervării",
+  "footer.phone.pending": "Numărul de telefon va fi anunțat la deschidere",
   "footer.hours.weekdays": "Zilnic<br>09:00 - 18:00",
   "footer.terms": "Termeni și condiții",
   "pillar.3.title": "Protocoale interne",
@@ -79,7 +79,7 @@ window.translations["ro"] = Object.assign(window.translations["ro"] || {}, {
 window.translations["en"] = Object.assign(window.translations["en"] || {}, {
   "topbar.phone": "Contact: rezervari@sisipisi.ro",
   "footer.address": "Exact address is shared after booking confirmation",
-  "footer.phone.pending": "Phone available after booking confirmation",
+  "footer.phone.pending": "Phone number will be announced at opening",
   "footer.hours.weekdays": "Daily<br>09:00 - 18:00",
   "footer.terms": "Terms and conditions",
   "pillar.3.title": "Internal protocols",
@@ -156,7 +156,7 @@ window.translations["en"] = Object.assign(window.translations["en"] || {}, {
 window.translations["hu"] = Object.assign(window.translations["hu"] || {}, {
   "topbar.phone": "Kapcsolat: rezervari@sisipisi.ro",
   "footer.address": "A pontos cím a foglalás megerősítése után kerül közlésre",
-  "footer.phone.pending": "Telefon a foglalás megerősítése után",
+  "footer.phone.pending": "A telefonszámot a nyitáskor közöljük",
   "footer.hours.weekdays": "Naponta<br>09:00 - 18:00",
   "footer.terms": "Általános szerződési feltételek",
   "pillar.3.title": "Belső protokollok",
